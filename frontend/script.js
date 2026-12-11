@@ -184,8 +184,10 @@ function animateSearch(visitedOrder, path) {
 
 canvas.addEventListener("click", (e) => {
   const rect = canvas.getBoundingClientRect();
-  const clickX = e.clientX - rect.left;
-  const clickY = e.clientY - rect.top;
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const clickX = (e.clientX - rect.left) * scaleX;
+  const clickY = (e.clientY - rect.top) * scaleY;
 
   for (const node of nodes) {
     if (Math.hypot(clickX - node.x, clickY - node.y) <= 15) {
