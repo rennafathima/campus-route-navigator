@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Route & Campus Navigator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <h1>Campus Navigator</h1>
+      <p class="subtitle">Graph Pathfinding Visualizer (BFS • Dijkstra • A*)</p>
+
+      <div class="control-group">
+        <label for="start-select">Start Location</label>
+        <select id="start-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="goal-select">Destination</label>
+        <select id="goal-select"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="algo-select">Algorithm</label>
+        <select id="algo-select">
+          <option value="astar">A* (A-Star) Search</option>
+          <option value="dijkstra">Dijkstra's Algorithm</option>
+          <option value="bfs">BFS (Fewest Stops)</option>
+          <option value="compare">Compare: Dijkstra vs A*</option>
+        </select>
+      </div>
+
+      <div class="control-group checkbox-row">
+        <input type="checkbox" id="rainy-toggle" />
+        <label for="rainy-toggle">Rainy Day Mode (Prefer Covered Paths)</label>
+      </div>
+
+      <div class="button-row">
+        <button id="find-btn" class="primary-btn">Find Shortest Route</button>
+        <button id="reset-blocks-btn" class="secondary-btn">Clear Blocked Roads</button>
+      </div>
+
+      <p class="hint">
+        <strong>Tip:</strong> Click any building dot to set Start/Goal, or click any walkway line to block/unblock it!
+      </p>
+
+      <div id="stats-box" class="stats-card hidden"></div>
+    </aside>
+
+    <main class="map-area">
+      <div class="legend">
+        <span><i class="dot covered"></i> Covered Walkway</span>
+        <span><i class="dot open"></i> Open Walkway</span>
+        <span><i class="dot blocked"></i> Blocked Road</span>
+        <span><i class="dot explored"></i> Explored Node</span>
+        <span><i class="dot route"></i> Shortest Path</span>
+      </div>
+      <canvas id="campus-canvas" width="850" height="520"></canvas>
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
