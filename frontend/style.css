@@ -212,7 +212,7 @@ canvas {
 
 @media (max-width: 960px) {
   body {
-    padding: 8px;
+    padding: 10px;
     align-items: flex-start;
   }
 
@@ -223,22 +223,23 @@ canvas {
     border-radius: 14px;
   }
 
+  /* Keep the map at the top on mobile */
   .map-area {
     order: -1;
     width: 100%;
   }
 
+  /* Fit the entire map cleanly inside the phone width with zero clipping */
   .canvas-wrapper {
-    justify-content: flex-start;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    overflow: hidden;
     border-radius: 12px;
   }
 
   canvas {
-    max-width: none;
-    width: 680px;
-    height: 416px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 850 / 560;
   }
 
   .sidebar {
@@ -248,6 +249,6 @@ canvas {
   .legend {
     justify-content: center;
     gap: 10px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 }

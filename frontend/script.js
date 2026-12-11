@@ -109,9 +109,11 @@ function drawMap() {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 12px sans-serif";
-    ctx.fillText(node.name, node.x - 28, node.y - 14);
+    // Building name label (slightly larger on mobile for readability)
+    const isMobile = window.innerWidth <= 960;
+    ctx.fillStyle = "#ecfeff";
+    ctx.font = isMobile ? "bold 14px sans-serif" : "bold 12px sans-serif";
+    ctx.fillText(node.name, node.x - 32, node.y - 15);
   });
 }
 canvas.scrollIntoView({ behavior: "smooth", block: "nearest" });
