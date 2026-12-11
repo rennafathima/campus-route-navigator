@@ -114,6 +114,7 @@ function drawMap() {
     ctx.fillText(node.name, node.x - 28, node.y - 14);
   });
 }
+canvas.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
 async function findRoute() {
   exploredNodes.clear();

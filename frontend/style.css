@@ -199,47 +199,55 @@ canvas {
   height: auto;
 }
 
+.canvas-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 @media (max-width: 960px) {
   body {
-    padding: 12px;
+    padding: 8px;
     align-items: flex-start;
   }
 
   .app-container {
     flex-direction: column;
-    padding: 16px;
-    gap: 18px;
+    padding: 14px;
+    gap: 16px;
+    border-radius: 14px;
+  }
+
+  .map-area {
+    order: -1;
+    width: 100%;
+  }
+
+  .canvas-wrapper {
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+  }
+
+  canvas {
+    max-width: none;
+    width: 680px;
+    height: 416px;
   }
 
   .sidebar {
     width: 100%;
   }
 
-  .button-row {
-    flex-direction: row;
-  }
-
-  .button-row button {
-    flex: 1;
-  }
-
-  .map-area {
-    width: 100%;
-  }
-
   .legend {
     justify-content: center;
     gap: 10px;
-    font-size: 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: 1.35rem;
-  }
-
-  .button-row {
-    flex-direction: column;
+    font-size: 0.76rem;
   }
 }
